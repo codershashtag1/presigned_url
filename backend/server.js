@@ -7,7 +7,10 @@ const cors = require("cors");
 const s3 = new S3Client({ region: "ap-south-1" })
 
 app.use(cors({
-  origin: "http://localhost:5173",
+  origin: [
+    "http://localhost:5173",
+    "http://65.2.74.132:80"
+  ],
   methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"]
 }));

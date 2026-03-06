@@ -1,5 +1,6 @@
 import { useState } from "react"
 import "./S3Upload.css";
+const API_URL = import.meta.env.VITE_API_URL
 
 function S3Upload() {
     const [file, setFile] = useState(null);
@@ -16,7 +17,7 @@ function S3Upload() {
 
         setLoading(true);
 
-        const res = await fetch("http://localhost:3000/upload", {
+        const res = await fetch(`${API_URL}/upload`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -46,7 +47,7 @@ function S3Upload() {
 
     const deleteFile = async () => {
         const res = await fetch(
-        `http://localhost:3000/delete?key=${encodeURIComponent("uploads/1770571238134-CERT_Namaste_React.webp")}`,
+        `${API_URL}/delete?key=${encodeURIComponent("uploads/1770571238134-CERT_Namaste_React.webp")}`,
         {
             method: "DELETE"
         }
@@ -59,7 +60,7 @@ function S3Upload() {
 
     const getFileURL = async () => {
         console.log("get", key);
-        const res = await fetch(`http://localhost:3000/download?key=${encodeURIComponent("uploads/1771000277765-CERT_Namaste_Node.webp")}`)
+        const res = await fetch(`${API_URL}/download?key=${encodeURIComponent("uploads/1771000277765-CERT_Namaste_Node.webp")}`)
         console.log(res);
         const { downloadUrl } = await res.json()
         console.log(downloadUrl);
